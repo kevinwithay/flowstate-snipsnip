@@ -22,7 +22,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev \
+          sudo apt-get install -y libasound2-dev libx11-dev libxrandr-dev libxinerama-dev libxext-dev \
             libxcursor-dev libxi-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev
 
       - name: JUCE 8.0.4

@@ -71,7 +71,7 @@ Artefacts land in `build/SNIPSNIP_artefacts/Release/`:
 
 The faceplate follows the house identity: ink/panel field, petrol cyan UI accent, the acid
 wave-cut diamond as the mark, signal red reserved for clipping. Icons are generated with
-`../Tools/make_plugin_icon.py`.
+`Tools/make_plugin_icon.py`.
 
 ## Install
 

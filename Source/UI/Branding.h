@@ -13,4 +13,6 @@ juce::Font display (float height);
     stays sharp at any size and needs no image asset. */
 void drawMark (juce::Graphics& g, juce::Rectangle<float> area, juce::Colour markColour);
 
+
+
 } // namespace snipsnip::brand

@@ -10,29 +10,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # --- JUCE ------------------------------------------------------------------
-# A checkout beside the app wins. Otherwise walk up from this folder and reuse
-# a sibling stressor JUCE, the same way the Black Wan app does, so the project
-# can live at any depth inside Flowstate Core without a hard-coded path.
-if (NOT DEFINED JUCE_PATH)
-    if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/CMakeLists.txt")
-        set(JUCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/JUCE")
-    else ()
-        set(_juce_search "${CMAKE_CURRENT_SOURCE_DIR}")
-        foreach (_i RANGE 1 4)
-            get_filename_component(_juce_search "${_juce_search}" DIRECTORY)
-            if (EXISTS "${_juce_search}/stressor/JUCE/CMakeLists.txt")
-                set(JUCE_PATH "${_juce_search}/stressor/JUCE")
-                break ()
-            endif ()
-        endforeach ()
-        unset(_juce_search)
-    endif ()
+# Not vendored: put a JUCE checkout in JUCE/ next to this file or in JUCE/ at
+# the repo root, or pass -DJUCE_PATH=/path/to/JUCE.
+if (NOT DEFINED JUCE_PATH AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/CMakeLists.txt")
+    set(JUCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/JUCE")
+endif ()
+
+if (NOT DEFINED JUCE_PATH AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../JUCE/CMakeLists.txt")
+    get_filename_component(JUCE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../JUCE" ABSOLUTE)
 endif ()
 
 if (NOT JUCE_PATH)
     message(FATAL_ERROR
-        "JUCE not found. Clone JUCE into ${CMAKE_CURRENT_SOURCE_DIR}/JUCE, "
-        "keep a sibling stressor checkout, or pass -DJUCE_PATH=/path/to/JUCE.")
+        "JUCE not found. Clone it into ${CMAKE_CURRENT_SOURCE_DIR}/JUCE (gitignored) "
+        "or pass -DJUCE_PATH=/path/to/JUCE.")
 endif ()
 
 add_subdirectory(${JUCE_PATH} JUCE)

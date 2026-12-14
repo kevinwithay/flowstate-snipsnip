@@ -3,10 +3,10 @@
 **Flowstate Core** · mastering peak cutter for macOS — clip, limit or hybrid — built to feel instant
 on Apple Silicon.
 
-SNIPSNIP does the job Flatline does, with the same workflow (threshold / shape / output,
-oversampling, SafeClip, delta, auto gain, dither, DC filter, presets) but the UI is drawn on the
-CPU with no GPU / OpenGL dependency, so it cannot stutter the way GPU-composited plugin UIs do on
-an M1.
+A mastering peak cutter built around three controls — threshold, shape, output — with
+oversampling, true-peak safety, delta monitoring, auto gain, dither, a DC filter and presets.
+The interface is drawn on the CPU, with no GPU, OpenGL or web view in the path, so moving a knob
+never lags behind the mouse on Apple Silicon.
 
 ![SNIPSNIP](SNIPSNIP_UI.png)
 
@@ -55,9 +55,8 @@ streaming target (Spotify, Apple, YouTube, club, CD, broadcast).
 
 ## Build
 
-Requires CMake 3.22+, Xcode command line tools, and JUCE 8. The CMakeLists takes a local `JUCE/`
-folder if present, otherwise walks up the tree and reuses a sibling `stressor/JUCE`, or accepts
-`-DJUCE_PATH=/path/to/JUCE`.
+Requires CMake 3.22+, Xcode command line tools, and JUCE 8. Clone it into `JUCE/` at the repo
+root (gitignored) or pass `-DJUCE_PATH=/path/to/JUCE`.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release

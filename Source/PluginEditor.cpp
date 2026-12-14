@@ -273,7 +273,7 @@ void SnipSnipAudioProcessorEditor::buildBackground()
 
         g.setFont (snipsnip::theme::ui (6.8f, true, 0.30f));
         g.setColour (snipsnip::theme::dimmer);
-        g.drawText (juce::String::fromUTF8 ("FLOWSTATE \xe2\x97\x86 CORE"), 65, 36, 210, 10,
+        g.drawText ("FLOWSTATE.CORE", 65, 35, 210, 10,
                     juce::Justification::centredLeft, false);
     }
 

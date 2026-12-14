@@ -36,23 +36,27 @@ void drawMark (juce::Graphics& g, juce::Rectangle<float> area, juce::Colour mark
     p.lineTo (X (40.0f),  Y (500.0f));
     p.closeSubPath();
 
-    // five waveform bars, knocked out as holes
-    const struct { float x, h; } bars[] = {
-        { 237.80f, 165.60f },
-        { 352.80f, 349.60f },
-        { 467.80f, 570.40f },
-        { 582.80f, 349.60f },
-        { 697.80f, 165.60f }
+    // Five waveform bars, knocked out as holes. The three inner peaks all reach
+    // the same ceiling and are cut flat there — SNIPSNIP's own mark: a wave that
+    // has been clipped. The outer bars stay rounded.
+    const struct { float x, h, r; } bars[] = {
+        { 244.00f, 140.00f, 26.00f },
+        { 359.00f, 600.00f,  4.00f },
+        { 474.00f, 600.00f,  4.00f },
+        { 589.00f, 600.00f,  4.00f },
+        { 704.00f, 140.00f, 26.00f }
     };
 
     for (const auto& b : bars)
         p.addRoundedRectangle (X (b.x), Y (500.0f - b.h * 0.5f),
-                               L (64.40f), L (b.h), L (32.20f));
+                               L (52.00f), L (b.h), L (b.r));
 
     p.setUsingNonZeroWinding (false);
 
     g.setColour (markColour);
     g.fillPath (p);
 }
+
+
 
 } // namespace snipsnip::brand

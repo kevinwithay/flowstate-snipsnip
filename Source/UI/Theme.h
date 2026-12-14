@@ -29,7 +29,7 @@ inline const juce::Colour copper       { 0xffd18b4c };   // kit slot, not used i
 /** UI sans: Archivo is the house face; system sans is the sanctioned fallback. */
 inline juce::Font ui (float height, bool bold = false, float tracking = 0.0f)
 {
-    auto f = juce::Font (juce::FontOptions ("Helvetica Neue", height,
+    auto f = juce::Font (juce::FontOptions (juce::Font::getDefaultSansSerifFontName(), height,
                                             bold ? juce::Font::bold : juce::Font::plain));
     if (tracking > 0.0f)
         f = f.withExtraKerningFactor (tracking);

@@ -34,10 +34,15 @@ juce_add_binary_data(SnipSnipData
 )
 
 # --- plugin -----------------------------------------------------------------
+set(_formats VST3 Standalone)
+if (APPLE)
+    list(APPEND _formats AU)
+endif()
+
 juce_add_plugin(SNIPSNIP
     PLUGIN_MANUFACTURER_CODE FlSt
     PLUGIN_CODE             Snip
-    FORMATS                 AU VST3 Standalone
+    FORMATS                 ${_formats}
     PRODUCT_NAME            "SNIPSNIP"
     COMPANY_NAME            "Flowstate Core"
     BUNDLE_ID               com.flowstatedotcore.snipsnip

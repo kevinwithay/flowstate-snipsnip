@@ -1,12 +1,11 @@
 # SNIPSNIP
 
-**Flowstate Core** · mastering peak cutter for macOS — clip, limit or hybrid — built to feel instant
-on Apple Silicon.
+**Flowstate Core** · mastering peak cutter — clip, limit or hybrid — built to feel instant.
 
 A mastering peak cutter built around three controls — threshold, shape, output — with
 oversampling, true-peak safety, delta monitoring, auto gain, dither, a DC filter and presets.
 The interface is drawn on the CPU, with no GPU, OpenGL or web view in the path, so moving a knob
-never lags behind the mouse on Apple Silicon.
+never lags behind the mouse.
 
 ![SNIPSNIP](SNIPSNIP_UI.png)
 
@@ -52,6 +51,11 @@ ITU-R BS.1770-4 loudness — momentary, short-term and gated integrated — agai
 streaming target (Spotify, Apple, YouTube, club, CD, broadcast).
 
 ---
+
+## Formats
+
+AU on macOS; VST3 and Standalone on macOS, Windows and Linux. `.github/workflows/build.yml`
+builds all three on every push.
 
 ## Build
 

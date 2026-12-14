@@ -12,7 +12,7 @@ juce::Font display (float height)
     if (archivo != nullptr)
         return juce::Font (juce::FontOptions (archivo)).withHeight (height);
 
-    return juce::Font (juce::FontOptions ("Helvetica Neue", height, juce::Font::bold));
+    return juce::Font (juce::FontOptions (juce::Font::getDefaultSansSerifFontName(), height, juce::Font::bold));
 }
 
 void drawMark (juce::Graphics& g, juce::Rectangle<float> area, juce::Colour markColour)
